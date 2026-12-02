@@ -1,0 +1,26 @@
+services:
+  drupal:
+    image: cfdprefinal
+    build:
+      context: .
+      dockerfile: Dockerfile 
+      args:
+        REPO_DIR: CFD_Drupal10
+        ENV_HOST: 10.0.2.2
+    container_name: cfd_10_prefinal
+    environment:
+      ENV_USR: root 
+      ENV_HOST: 10.0.2.2
+      ENV_DB: cfd_podman_prefinal
+      ENV_PSWD: root
+    ports:
+      - 9086:80
+    restart: unless-stopped
+    network_mode: "slirp4netns:allow_host_loopback=true"
+    cap_add:
+      - NET_RAW
+    volumes:
+      - ./CFD_Drupal10/sites/default/files:/var/www/html/sites/default/files
+      - ./CFD_Drupal10/cfd_uploads:/var/www/html/cfd_uploads:Z
+      - ./CFD_Drupal10/modules/custom:/var/www/html/modules/custom
+      - /var/www/html/21aug26cfdd7/cfd_fossee_in_2015:/d7source:ro
